@@ -1,34 +1,28 @@
 import type { Testimonial } from "@/types/testimonial";
 
+// Placeholders, not real quotes. Replace them with quotes your customers gave you
+// permission to publish, and set `verified` only after you have checked the source.
 export const content: Testimonial[] = [
   {
-    name: "Sarah Chen",
-    role: "Senior Developer",
-    company: "Vercel",
-    testimonial:
-      "Shipkit saved us months of setup time. The authentication and API routes are production-ready out of the box.",
-    username: "@sarahchen",
-    verified: true,
+    name: "Example Customer One",
+    role: "Your customer's role",
+    company: "Your customer's company",
+    testimonial: "Placeholder quote. Describe the problem your product solved for this customer.",
     featured: true,
   },
   {
-    name: "Alex Thompson",
-    role: "Tech Lead",
-    company: "Acme Inc",
-    testimonial:
-      "The developer experience is incredible. Everything just works together seamlessly.",
-    username: "@alexdev",
-    verified: true,
+    name: "Example Customer Two",
+    role: "Your customer's role",
+    company: "Your customer's company",
+    testimonial: "Placeholder quote. Describe what changed after they started using your product.",
     featured: false,
   },
   {
-    name: "Maria Garcia",
-    role: "Full Stack Developer",
-    company: "TechCorp",
+    name: "Example Customer Three",
+    role: "Your customer's role",
+    company: "Your customer's company",
     testimonial:
-      "Best starter kit I've ever used. The documentation is clear and the code is clean.",
-    username: "@mariadev",
-    verified: true,
+      "Placeholder quote. Describe what they would tell someone considering your product.",
     featured: false,
   },
 ];
