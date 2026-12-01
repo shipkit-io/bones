@@ -10,9 +10,22 @@ import Twitter from "next-auth/providers/twitter";
 import { RESEND_FROM_EMAIL } from "@/config/constants";
 import { STATUS_CODES } from "@/config/status-codes";
 import { env } from "@/env";
+import { blockedMagicLinkSender, shouldBlockRealEmail } from "@/lib/resend-guard";
 // Import the list of enabled provider IDs from the single source of truth
 import { availableProviderIds } from "@/server/auth-js/auth-providers-utils";
 import { AuthService } from "@/server/services/auth-service";
+
+/**
+ * Whether this process must not reach real inboxes. See resend-guard.ts.
+ *
+ * Read from `process.env` to match the other two transports' guards, and
+ * evaluated once at module scope because the provider list is built once.
+ */
+const blockRealEmail = shouldBlockRealEmail({
+  nodeEnv: process.env.NODE_ENV,
+  vercelEnv: process.env.VERCEL_ENV,
+  allowRealEmail: process.env.ALLOW_REAL_EMAIL_IN_DEV,
+});
 
 // Define types for Vercel OAuth
 interface VercelTokens {
@@ -44,15 +57,21 @@ export const providers: NextAuthConfig["providers"] = [
   /***
    * Magic Link Provider - Resend
    * @see https://authjs.dev/getting-started/providers/resend
+   *
+   * Outside production this provider sends nothing and logs the magic link
+   * instead. Its own `sendVerificationRequest` calls api.resend.com directly,
+   * so it bypasses both the SDK guard in resend-guard.ts and the Payload
+   * adapter guard, and a magic-link form against `bun dev` mailed whatever
+   * address was typed from our verified domain. The key is withheld in that
+   * branch too, so the provider never holds a live credential it could use.
+   * LAC-9223.
    */
   ...(availableProviderIds.includes("resend") && env.NEXT_PUBLIC_FEATURE_DATABASE_ENABLED
     ? [
         Resend({
-          apiKey: env.RESEND_API_KEY ?? "",
+          apiKey: blockRealEmail ? "" : (env.RESEND_API_KEY ?? ""),
           from: RESEND_FROM_EMAIL,
-          // sendVerificationRequest({ identifier: email, url, provider: { server, from } }) {
-          // 	// your function
-          // },
+          ...(blockRealEmail ? { sendVerificationRequest: blockedMagicLinkSender } : {}),
         }),
       ]
     : []),
