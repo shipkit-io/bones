@@ -41,15 +41,6 @@ alwaysApply: false
 - Implement retry logic with exponential backoff
 - Monitor payment error rates and patterns
 
-## Lemon Squeezy Integration
-- Always verify X-Signature header using HMAC-SHA256
-- Support critical webhook events: subscription_created, subscription_updated, subscription_cancelled, order_created, order_refunded
-- Handle both test and production webhook environments
-- Implement proper customer and subscription synchronization
-- Use Lemon Squeezy checkout URLs for secure payment processing
-- Handle Lemon Squeezy specific payment methods and currencies
-- Test integration thoroughly in sandbox environment
-
 ## Stripe Integration
 - Verify webhook signatures using Stripe's signature verification
 - Handle Stripe webhook events: payment_intent, subscription, invoice events

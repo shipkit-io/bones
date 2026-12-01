@@ -113,12 +113,3 @@ alwaysApply: false
 - Document compliance procedures and requirements
 - Regular compliance training for development teams
 
-## Lemon Squeezy Specific
-- Always verify X-Signature header using HMAC-SHA256
-- Support all critical webhook events (subscription.created, payment_success, etc.)
-- Implement proper customer and subscription data synchronization
-- Handle test vs production webhook environments correctly
-- Implement proper error responses for Lemon Squeezy retry logic
-- Follow Lemon Squeezy webhook documentation requirements
-- Test webhook integration in Lemon Squeezy sandbox environment
-

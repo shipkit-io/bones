@@ -30,7 +30,7 @@ Or by URL: `npx shadcn add https://shipkit.io/r/auth.json`
 
 ```
 auth (42 files)       - Auth.js v5: OAuth, credentials, magic link, guest
-payments (31 files)   - Stripe, Lemon Squeezy, Polar: checkout, webhooks, subscriptions
+payments (31 files)   - Stripe, Polar: checkout, webhooks, subscriptions
 dashboard (64 files)  - Projects, teams, API keys, deployments, charts
 blog (24 files)       - MDX blog with authors and categories
 docs (12 files)       - Documentation with sidebar and search

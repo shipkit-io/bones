@@ -200,7 +200,8 @@ export const routes = {
     bones_github: "https://github.com/shipkit-io/bones",
     log: "https://log.bones.sh",
     ui: "https://ui.bones.sh",
-    buy: "https://shipkit.lemonsqueezy.com/checkout/buy/20b5b59e-b4c4-43b0-9979-545f90c76f28",
+    // ShipKit sells on shipkit.io (Polar). Lemon Squeezy stops processing on 31 March 2027.
+    buy: "https://shipkit.io/pricing",
     discord: "https://discord.gg/XxKrKNvEje",
     twitter: siteConfig.links?.twitter ?? "",
     twitter_follow: siteConfig.links?.twitter_follow ?? "",

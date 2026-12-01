@@ -101,7 +101,7 @@ bun run analyze        # Analyze bundle size
 
 ### Payment Processing
 
-- **Multiple providers** - Lemon Squeezy, Stripe, Polar
+- **Multiple providers** - Stripe, Polar
 - **Subscription management** - Plans, billing, webhooks
 - **Usage-based billing** - Flexible pricing models
 
@@ -280,7 +280,7 @@ Features turn on when their env vars exist. Never set `NEXT_PUBLIC_FEATURE_*` by
 
 ```env
 AUTH_GITHUB_ID=              # + AUTH_GITHUB_SECRET for GitHub login
-LEMONSQUEEZY_API_KEY=        # + LEMONSQUEEZY_STORE_ID for payments
+STRIPE_SECRET_KEY=           # + STRIPE_PUBLISHABLE_KEY for payments
 PAYLOAD_SECRET=              # Payload CMS (or rely on APP_SECRET)
 NEXT_PUBLIC_BUILDER_API_KEY= # Builder.io visual editing
 RESEND_API_KEY=              # Email

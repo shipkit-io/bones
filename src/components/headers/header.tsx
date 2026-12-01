@@ -25,7 +25,7 @@ import { useSession } from "@/lib/auth/use-session";
 import { cn } from "@/lib/utils";
 import styles from "@/styles/header.module.css";
 import type { User } from "@/types/user";
-import { BuyButton } from "../buttons/lemonsqueezy-buy-button";
+import { BuyButton } from "../buttons/buy-button";
 
 interface HeaderProps {
   navLinks?: NavLink[];
@@ -340,7 +340,7 @@ export const Header: React.FC<HeaderProps> = ({
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <div className="relative -m-1 min-w-0 p-1">
-                              <BuyButton className="min-w-0 max-w-full shrink" />
+                              <BuyButton className="max-w-full min-w-0 shrink" />
                             </div>
                           </TooltipTrigger>
                           <TooltipContent
@@ -365,7 +365,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <LoginButton
                         variant="outline"
                         nextUrl={routes.app.dashboard}
-                        className="min-w-0 max-w-full shrink"
+                        className="max-w-full min-w-0 shrink"
                       >
                         <span className="truncate">Dashboard</span>
                       </LoginButton>
