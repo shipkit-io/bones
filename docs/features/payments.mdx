@@ -1,18 +1,20 @@
 ---
 title: "Payments"
-description: "Payment processing with Stripe, Lemon Squeezy, and Polar"
+description: "Payment processing with Stripe and Polar"
 ---
 
 # Payments
 
-Shipkit supports three payment providers through a unified provider interface. Pick one (or more) and configure via env vars.
+Shipkit supports two payment providers through a unified provider interface. Pick one (or more) and configure via env vars.
+
+> Lemon Squeezy support was removed because Lemon Squeezy stops processing payments on 31 March 2027. Payment rows already recorded with processor `lemonsqueezy` still grant access.
+
 
 ## Supported Providers
 
 | Provider                                                  | Best For                               | Feature Flag           |
 | --------------------------------------------------------- | -------------------------------------- | ---------------------- |
 | [Stripe](/docs/integrations/payments/stripe)              | Full payment processing, subscriptions | `STRIPE_SECRET_KEY`    |
-| [Lemon Squeezy](/docs/integrations/payments/lemonsqueezy) | SaaS with built-in tax handling        | `LEMONSQUEEZY_API_KEY` |
 | [Polar](/docs/integrations/payments/polar)                | Open-source friendly payments          | `POLAR_ACCESS_TOKEN`   |
 
 ## How It Works
@@ -49,10 +51,6 @@ STRIPE_SECRET_KEY=sk_test_...
 STRIPE_PUBLISHABLE_KEY=pk_test_...
 STRIPE_WEBHOOK_SECRET=whsec_...
 
-# OR Lemon Squeezy
-LEMONSQUEEZY_API_KEY=...
-LEMONSQUEEZY_STORE_ID=...
-LEMONSQUEEZY_WEBHOOK_SECRET=...
 
 # OR Polar
 POLAR_ACCESS_TOKEN=...
@@ -88,7 +86,6 @@ const url = await provider.createCheckoutUrl({
 Shipkit includes pre-built checkout pages:
 
 - Stripe: `/stripe/checkout`
-- Lemon Squeezy: `/lemonsqueezy`
 - Polar: `/polar/checkout`
 
 ## Webhooks
@@ -96,7 +93,6 @@ Shipkit includes pre-built checkout pages:
 Each provider has a webhook endpoint that handles payment events:
 
 - `/webhooks/stripe` - Stripe events
-- `/webhooks/lemonsqueezy` - Lemon Squeezy events
 - `/webhooks/polar` - Polar events
 
 Webhooks verify signatures, process events idempotently, and update the `payments` table. See the [webhooks guide](/docs/guides/webhooks) for security details.
@@ -127,6 +123,5 @@ const purchases = await provider.getUserPurchasedProducts(userId);
 ## Next Steps
 
 - [Stripe Integration](/docs/integrations/payments/stripe)
-- [Lemon Squeezy Integration](/docs/integrations/payments/lemonsqueezy)
 - [Polar Integration](/docs/integrations/payments/polar)
 - [Webhook Security](/docs/guides/webhooks)

@@ -29,30 +29,6 @@ export async function initializePaymentProviders(): Promise<void> {
 
   const initializers: Promise<void>[] = [];
 
-  // Conditionally register and initialize LemonSqueezy
-  if (env.NEXT_PUBLIC_FEATURE_LEMONSQUEEZY_ENABLED) {
-    initializers.push(
-      (async () => {
-        try {
-          // Dynamically import the provider
-          const { lemonSqueezyProvider } = await import("./lemonsqueezy-provider");
-          paymentProviderRegistry.register(lemonSqueezyProvider);
-
-          // The provider auto-initializes in its constructor, but ensure it's properly configured
-          if (!lemonSqueezyProvider.isConfigured) {
-            lemonSqueezyProvider.initialize({
-              apiKey: env.LEMONSQUEEZY_API_KEY,
-              // Pass other config like sandbox if needed
-              // sandbox: env.LEMONSQUEEZY_SANDBOX === 'true',
-            });
-          }
-        } catch (error) {
-          console.error("❌ Failed to initialize LemonSqueezy Provider", { error });
-        }
-      })()
-    );
-  }
-
   // Conditionally register and initialize Polar
   if (env.NEXT_PUBLIC_FEATURE_POLAR_ENABLED) {
     initializers.push(

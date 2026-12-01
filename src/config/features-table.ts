@@ -241,12 +241,6 @@ const table = {
   },
 
   // Payments
-  LEMONSQUEEZY: {
-    label: "Lemon Squeezy payments",
-    env: ["LEMONSQUEEZY_API_KEY", "LEMONSQUEEZY_STORE_ID"],
-    disable: "DISABLE_LEMONSQUEEZY",
-    docs: "https://app.lemonsqueezy.com/settings/api",
-  },
   POLAR: {
     label: "Polar payments",
     env: ["POLAR_ACCESS_TOKEN"],

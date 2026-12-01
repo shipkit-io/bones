@@ -39,11 +39,11 @@ src/
 │   │   ├── (admin)/admin/     # users, payments, waitlist, feedback, cms, github, integrations
 │   │   ├── (dashboard)/       # dashboard, projects, teams, api-keys, deployments
 │   │   ├── (demo)/            # example pages (upload, pricing-01, landing-01, examples)
-│   │   ├── (integrations)/    # builder.io, stripe, polar, lemonsqueezy, google-docs
+│   │   ├── (integrations)/    # builder.io, stripe, polar, google-docs
 │   │   ├── (kit)/             # shipkit.io marketing pages (home, pricing, features, faq, bones)
 │   │   ├── (legal)/           # privacy-policy, terms-of-service, eula
 │   │   ├── api/               # route handlers (payments, docs, teams, projects, setup, ...)
-│   │   ├── webhooks/          # stripe, polar, lemonsqueezy
+│   │   ├── webhooks/          # stripe, polar
 │   │   └── blog/ docs/ changelog/ contact/ faq/ settings/ waitlist/ checkout/
 │   └── (cms)/                 # Payload admin at /cms, REST/GraphQL at /cms-api, [...slug] page catch-all
 ├── components/
@@ -82,7 +82,7 @@ Setup: AUTH_SECRET + a provider ID/SECRET pair
 Built in: sessions (database or JWT), RBAC, `auth({ protect: true })` route protection, sign in/up/out/reset actions, admin roles via ADMIN_EMAIL / ADMIN_DOMAINS
 
 ### Payments - https://shipkit.io/llms/payments.txt
-Providers: Stripe, Lemon Squeezy, Polar
+Providers: Stripe, Polar
 Setup: STRIPE_SECRET_KEY + NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY + STRIPE_WEBHOOK_SECRET
 Built in: PaymentService, checkout URLs, webhooks at /webhooks/{provider}, subscription checks, admin page at /admin/payments
 

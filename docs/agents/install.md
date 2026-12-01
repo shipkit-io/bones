@@ -6,7 +6,7 @@ This file is the spec a coding agent follows when a person pastes the install pr
 
 - **Bones** (this repo, `shipkit-io/bones`) is the root template: Next.js 16 App Router, TypeScript, Tailwind 4, shadcn/ui, Drizzle ORM on Postgres, Better Auth (default) with Auth.js still available, Resend, analytics providers, and env-driven feature flags. Bones already contains every database table, every env key and every config seam ShipKit uses.
 - **ShipKit integrations are shadcn registry items.** Payments, CMS, storage, AI and the rest are added one at a time with `npx shadcn add @shipkit/<item>`. Bones' `components.json` already registers `@shipkit`. Catalog: https://shipkit.io/r/registry.json (human page: https://shipkit.io/docs/features/registry).
-- Bones ships a few **stub files** at integration seams (`src/payload.config.ts`, `src/lib/payload/payload.ts`, `src/server/services/s3.ts`, `src/lib/polar.ts`, `src/lib/lemonsqueezy/lemonsqueezy.ts`, `src/server/providers/{stripe,lemonsqueezy,polar}-provider.ts`). The matching item replaces them. That is the only overwrite an item performs.
+- Bones ships a few **stub files** at integration seams (`src/payload.config.ts`, `src/lib/payload/payload.ts`, `src/server/services/s3.ts`, `src/lib/polar.ts`, `src/server/providers/{stripe,polar}-provider.ts`). The matching item replaces them. That is the only overwrite an item performs.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ Ask one at a time. Offer "defaults" up front, which is: Neon Postgres, Better Au
 
 1. **Identity.** App name, slug (lowercase, hyphens), and the domain it will live on.
 2. **Auth.** Better Auth (recommended) / Auth.js / Clerk / none. If Better Auth or Auth.js: which providers, multi-select, GitHub and Google preselected (Discord, GitLab, Bitbucket, Twitter available).
-3. **Payments.** None yet (recommended) / Stripe / Lemon Squeezy / Polar.
+3. **Payments.** None yet (recommended) / Stripe / Polar.
 4. **Content.** MDX only (recommended) / Payload CMS / Builder.io.
 5. **Services.** Multi-select. Preselected: Neon Postgres, Resend email. Off by default: PostHog analytics, storage (S3), Upstash Redis caching, Cloudflare Turnstile, AI (OpenAI or Anthropic).
 
@@ -35,7 +35,6 @@ Anything else the person asks for that is not in ShipKit (i18n, the Vercel AI SD
 | Auth.js       | `auth`                                             | no                  |
 | Clerk         | not packaged yet; say so                           |                     |
 | Stripe        | `payments`                                         | yes (`--overwrite`) |
-| Lemon Squeezy | `payments`                                         | yes                 |
 | Polar         | `payments`                                         | yes                 |
 | Payload CMS   | `payload`, `cms-pages`                             | yes                 |
 | Builder.io    | `builder-io`, `cms-pages`                          | no                  |
@@ -83,7 +82,6 @@ echo "AUTH_STRATEGY=better-auth" >> .env.local        # or authjs
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                                             | https://console.cloud.google.com/apis/credentials                                                                                          |
 | `RESEND_API_KEY`                                                                   | https://resend.com/api-keys                                                                                                                |
 | `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` | https://dashboard.stripe.com/apikeys and /webhooks                                                                                         |
-| `LEMONSQUEEZY_API_KEY`, `LEMONSQUEEZY_STORE_ID`, `LEMONSQUEEZY_WEBHOOK_SECRET`     | https://app.lemonsqueezy.com/settings/api                                                                                                  |
 | `POLAR_ACCESS_TOKEN`                                                               | https://polar.sh/settings                                                                                                                  |
 | `PAYLOAD_SECRET`                                                                   | derived from `APP_SECRET`; leave empty                                                                                                     |
 | `NEXT_PUBLIC_BUILDER_API_KEY`                                                      | https://builder.io/account/space                                                                                                           |

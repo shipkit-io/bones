@@ -136,11 +136,7 @@ interface SiteConfig {
   // E-commerce store configuration
   store: {
     id: string;
-    domain: string;
     products: Record<string, string>;
-    format: {
-      buyUrl: (product: string) => string;
-    };
   };
 
   // Admin access control
@@ -295,16 +291,11 @@ export const siteConfig: SiteConfig = {
 
   store: {
     id: "shipkit",
-    domain: "shipkit.lemonsqueezy.com",
     products: {
       bones: "eb159dba-96a3-40f2-a97b-7b9117e635a1",
       muscles: "4d259175-0a79-486a-b0f8-b77404ee68df",
       brains: "7935a386-7cd0-47fe-83c8-cab101323591",
       shipkit: "20b5b59e-b4c4-43b0-9979-545f90c76f28",
-    },
-    format: {
-      buyUrl: (product) =>
-        `https://shipkit.lemonsqueezy.com/checkout/buy/${siteConfig.store.products[product]}`,
     },
   },
 

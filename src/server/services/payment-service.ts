@@ -3,7 +3,7 @@
  * @module server/services/payment-service
  *
  * This service provides a unified interface for payment processing across multiple providers
- * (Lemon Squeezy, Stripe, Polar). It handles payment verification, order synchronization,
+ * (Stripe, Polar; Lemon Squeezy rows from before its 2027 shutdown stay readable). It handles payment verification, order synchronization,
  * and user purchase tracking.
  *
  * Key responsibilities:
@@ -14,7 +14,7 @@
  * - Manage payment-related user permissions
  *
  * Dependencies:
- * - Payment providers: LemonSqueezy, Stripe, Polar (feature-flagged)
+ * - Payment providers: Stripe, Polar (feature-flagged)
  * - Database: Drizzle ORM for payment records
  * - Logger: Structured logging for payment operations
  *
@@ -153,21 +153,6 @@ const PaymentService = {
     });
 
     const results = await Promise.all(statusPromises);
-
-    // For LemonSqueezy specifically, also check our configured products
-    if (hasProvider("lemonsqueezy") && isProviderEnabled("lemonsqueezy")) {
-      try {
-        const { hasUserPurchasedAnyConfiguredProduct } =
-          await import("@/lib/lemonsqueezy/lemonsqueezy");
-        const hasConfiguredProducts = await hasUserPurchasedAnyConfiguredProduct(userId);
-        if (hasConfiguredProducts) {
-          status = true;
-          logger.debug("User has purchased configured LemonSqueezy products", { userId });
-        }
-      } catch (error) {
-        logger.error("Error checking configured LemonSqueezy products", { userId, error });
-      }
-    }
 
     logger.debug("Payment status results", {
       userId,
