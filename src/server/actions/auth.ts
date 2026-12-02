@@ -55,10 +55,18 @@ export const signInAction = createServerAction()
     return null;
   });
 
+// FormData can only carry strings, so the sign-up form posts redirect as "false".
+// Accept the string forms; a plain z.boolean() rejected every sign-up as
+// "Invalid form data".
+const formBoolean = z.preprocess(
+  (value) => (value === "true" ? true : value === "false" ? false : value),
+  z.boolean()
+);
+
 const CredentialsSchema = z.object({
   email: z.string().email(),
   password: z.string().min(4),
-  redirect: z.boolean().optional(),
+  redirect: formBoolean.optional(),
   redirectTo: z.string().optional(),
 });
 
