@@ -28,9 +28,20 @@ interface ContactFormProps {
   onSuccess?: (data: ContactFormData) => void;
   /** Custom class name for the form container */
   className?: string;
+  /**
+   * Show the "Stay Updated" opt-in. Pass `isNewsletterConfigured()` from a
+   * server component; off by default so a site with no audience never offers
+   * a box that silently does nothing (LAC-10119).
+   */
+  newsletterEnabled?: boolean;
 }
 
-export function ContactForm({ defaultValues, onSuccess, className }: ContactFormProps) {
+export function ContactForm({
+  defaultValues,
+  onSuccess,
+  className,
+  newsletterEnabled = false,
+}: ContactFormProps) {
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -52,9 +63,15 @@ export function ContactForm({ defaultValues, onSuccess, className }: ContactForm
       const result = await submitContactForm(formData);
 
       if (result.success) {
-        toast.success("Message sent!", {
-          description: "We'll get back to you as soon as possible.",
-        });
+        if ("newsletter" in result && result.newsletter === "failed") {
+          toast.warning("Message sent, but we couldn't sign you up for updates", {
+            description: "We'll still get back to you. Your message went through.",
+          });
+        } else {
+          toast.success("Message sent!", {
+            description: "We'll get back to you as soon as possible.",
+          });
+        }
         form.reset();
         onSuccess?.(data);
       } else {
@@ -141,28 +158,30 @@ export function ContactForm({ defaultValues, onSuccess, className }: ContactForm
             )}
           />
 
-          {/* Newsletter Opt-in */}
-          <FormField
-            control={form.control}
-            name="newsletter"
-            render={({ field }) => (
-              <FormItem className="flex flex-row items-start gap-x-3 gap-y-0">
-                <FormControl>
-                  <Checkbox
-                    checked={field.value}
-                    onCheckedChange={field.onChange}
-                    disabled={form.formState.isSubmitting}
-                  />
-                </FormControl>
-                <div className="space-y-1 leading-none">
-                  <FormLabel>Stay Updated</FormLabel>
-                  <FormDescription>
-                    Receive occasional updates about new features and announcements.
-                  </FormDescription>
-                </div>
-              </FormItem>
-            )}
-          />
+          {/* Newsletter Opt-in, only when an audience can receive it */}
+          {newsletterEnabled && (
+            <FormField
+              control={form.control}
+              name="newsletter"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start gap-x-3 gap-y-0">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      disabled={form.formState.isSubmitting}
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel>Stay Updated</FormLabel>
+                    <FormDescription>
+                      Receive occasional updates about new features and announcements.
+                    </FormDescription>
+                  </div>
+                </FormItem>
+              )}
+            />
+          )}
         </div>
 
         <Button type="submit" className="mt-8 w-full" disabled={form.formState.isSubmitting}>

@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site-config";
 import { resend } from "@/lib/resend";
 import { addContactToAudience } from "@/server/actions/subscribe";
 import { resolveContactRecipient } from "@/server/services/contact-test-routing";
+import { NEWSLETTER_OUTCOME, type NewsletterOutcome } from "@/server/services/newsletter";
 import { contactFormSchema } from "@/types/contact";
 
 export async function submitContactForm(formData: FormData) {
@@ -49,21 +50,38 @@ export async function submitContactForm(formData: FormData) {
             `,
     });
 
+    // The SDK reports a refused send in `error` instead of throwing. Telling
+    // the visitor "Message sent!" over it is the same lie LAC-10119 removes
+    // from the opt-in, on the message itself.
+    if (result.error) {
+      console.error("Error sending contact form email:", result.error);
+      return { success: false, error: "Failed to send message" };
+    }
+
     // Handle newsletter subscription if requested. Skip for test senders:
     // their addresses are reserved domains that should never receive mail
-    // and should not pollute the live audience.
+    // and should not pollute the live audience. A failure never fails the
+    // contact message, but it is reported so the form can say so plainly
+    // instead of implying a subscription that did not happen (LAC-10119).
+    let newsletter: NewsletterOutcome = NEWSLETTER_OUTCOME.none;
     if (!isTest && validatedData.newsletter && validatedData.contactInfo?.includes("@")) {
+      newsletter = NEWSLETTER_OUTCOME.failed;
       try {
-        await addContactToAudience(validatedData.contactInfo);
+        const subscribed = await addContactToAudience(validatedData.contactInfo);
+        if (subscribed?.success) {
+          newsletter = NEWSLETTER_OUTCOME.subscribed;
+        } else {
+          console.error("Error subscribing to newsletter:", subscribed?.error);
+        }
       } catch (error) {
         console.error("Error subscribing to newsletter:", error);
-        // Don't fail the whole request if newsletter subscription fails
       }
     }
 
     return {
       success: true,
       data: result,
+      newsletter,
     };
   } catch (error) {
     console.error("Error submitting contact form:", error);
