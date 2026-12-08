@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { constructMetadata, routeMetadata } from "@/config/metadata";
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site-config";
+import { isNewsletterConfigured } from "@/server/services/newsletter";
 
 export const metadata: Metadata = constructMetadata(routeMetadata.contact);
 
@@ -94,7 +95,7 @@ export default function ContactPage() {
                 Fill out the form below and we&apos;ll get back to you as soon as possible.
               </p>
             </div>
-            <ContactForm className="max-w-none" />
+            <ContactForm className="max-w-none" newsletterEnabled={isNewsletterConfigured()} />
           </Card>
         </div>
       </div>

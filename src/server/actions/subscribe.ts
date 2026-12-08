@@ -14,10 +14,19 @@ export const addContactToAudience = async (email: string) => {
       throw new Error("Missing Resend API key or audience ID");
     }
 
-    const _result = await resend?.contacts.create({
+    if (!resend) {
+      throw new Error("Resend client not initialized");
+    }
+
+    // The SDK reports API failures in `error` rather than throwing. Ignoring
+    // it reported success for contacts Resend refused (LAC-10119).
+    const { error } = await resend.contacts.create({
       email,
       audienceId: env.RESEND_AUDIENCE_ID,
     });
+    if (error) {
+      throw new Error(error.message);
+    }
     return { success: true };
   } catch (error: unknown) {
     if (error instanceof Error) {
