@@ -138,6 +138,29 @@ describe("buildTimeFeatures snapshots", () => {
     expectOn({ APP_SECRET: "s" }, DEFAULT_ON);
   });
 
+  /*
+   * `src/server/better-auth/config.ts` reads
+   * `BETTER_AUTH_SECRET ?? AUTH_SECRET`, so a site that only ever set
+   * `AUTH_SECRET` (the Auth.js variable) already has a working Better Auth
+   * signing key. Leaving `AUTH_SECRET` out of the row made the flag read off
+   * while the runtime was ready, which hides every Better Auth surface behind
+   * a `NEXT_PUBLIC_FEATURE_BETTER_AUTH_ENABLED` check. Backfilled from Shipkit
+   * (LAC-3808, LAC-3810).
+   */
+  it("AUTH_SECRET plus DATABASE_URL turns Better Auth on", () => {
+    expectOn({ DATABASE_URL: "postgres://x", AUTH_SECRET: "s" }, [
+      ...DEFAULT_ON,
+      "DATABASE_ENABLED",
+      "BETTER_AUTH_ENABLED",
+      "AUTH_ENABLED",
+      "AUTH_METHODS_ENABLED",
+    ]);
+  });
+
+  it("AUTH_SECRET without a database leaves Better Auth off", () => {
+    expectOn({ AUTH_SECRET: "s" }, DEFAULT_ON);
+  });
+
   it("DISABLE_* wins over keys", () => {
     expectOn({ DATABASE_URL: "postgres://x", APP_SECRET: "s", DISABLE_PAYLOAD: "true" }, [
       ...DEFAULT_ON,

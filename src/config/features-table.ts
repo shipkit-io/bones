@@ -102,9 +102,18 @@ const table = {
   HAPTICS: { label: "Haptics", disable: "DISABLE_HAPTICS" },
 
   // Authentication
+  /*
+   * `AUTH_SECRET` counts. `src/server/better-auth/config.ts` reads
+   * `BETTER_AUTH_SECRET ?? AUTH_SECRET` for the signing secret, so a site that
+   * only ever set `AUTH_SECRET` (the Auth.js variable) already has a working
+   * Better Auth secret; leaving it out of this list made the flag read off
+   * while the runtime was ready, which hides every Better Auth surface behind
+   * a `NEXT_PUBLIC_FEATURE_BETTER_AUTH_ENABLED` check. `APP_SECRET` counts the
+   * same way, via the HMAC derivation in `src/config/secrets.ts`.
+   */
   BETTER_AUTH: {
     label: "Better Auth",
-    env: { any: ["BETTER_AUTH_SECRET", APP_SECRET] },
+    env: { any: ["BETTER_AUTH_SECRET", "AUTH_SECRET", APP_SECRET] },
     disable: "DISABLE_BETTER_AUTH",
     requires: ["DATABASE"],
     docs: "https://shipkit.io/docs/features/authentication",
